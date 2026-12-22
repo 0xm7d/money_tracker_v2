@@ -1,0 +1,42 @@
+INSERT INTO categories (name, description)
+VALUES
+    ('Alimentation', 'Food and groceries'),
+    ('Transport', 'Transportation expenses'),
+    ('Logement', 'Housing expenses'),
+    ('Santé', 'Health expenses'),
+    ('Salaire', 'Monthly salary'),
+    ('Loisirs', 'Entertainment expenses');
+
+INSERT INTO transactions (amount, description, type, transaction_date, category_id)
+VALUES
+    (250.00, 'Weekly groceries', 'expense', '2026-10-05', 1),
+    (150.00, 'Bus subscription', 'expense', '2026-10-06', 2),
+    (5000.00, 'October salary', 'income', '2026-10-01', 5),
+    (1800.00, 'Monthly rent', 'expense', '2026-10-02', 3),
+    (350.00, 'Medical consultation', 'expense', '2026-10-12', 4),
+    (120.50, 'Supermarket shopping', 'expense', '2026-10-15', 1),
+    (80.00, 'Taxi ride', 'expense', '2026-10-17', 2),
+    (200.00, 'Cinema tickets', 'expense', '2026-10-19', 6),
+    (450.00, 'Electricity bill', 'expense', '2026-10-22', 3),
+    (750.00, 'Performance bonus', 'income', '2026-10-25', 5),
+    (65.00, 'Pharmacy purchase', 'expense', '2026-10-28', 4),
+    (5000.00, 'November salary', 'income', '2026-11-01', 5),
+    (1800.00, 'Monthly rent', 'expense', '2026-11-02', 3),
+    (320.75, 'Weekly groceries', 'expense', '2026-11-04', 1),
+    (200.00, 'Train tickets', 'expense', '2026-11-06', 2),
+    (120.00, 'Restaurant dinner', 'expense', '2026-11-08', 1),
+    (600.00, 'Dental treatment', 'expense', '2026-11-10', 4),
+    (300.00, 'Gaming subscription', 'expense', '2026-11-14', 6),
+    (1000.00, 'Salary bonus', 'income', '2026-11-18', 5),
+    (250.00, 'Internet bill', 'expense', '2026-11-22', 3),
+    (45.00, 'Bus ticket', 'expense', '2026-11-28', 2),
+    (5500.00, 'December salary', 'income', '2026-12-01', 5),
+    (1800.00, 'Monthly rent', 'expense', '2026-12-02', 3),
+    (410.25, 'Weekly groceries', 'expense', '2026-12-03', 1),
+    (180.00, 'Fuel purchase', 'expense', '2026-12-04', 2),
+    (90.00, 'Pharmacy purchase', 'expense', '2026-12-05', 4),
+    (550.00, 'Concert tickets', 'expense', '2026-12-06', 6),
+    (800.00, 'End of year bonus', 'income', '2026-12-08', 5),
+    (275.00, 'Supermarket shopping', 'expense', '2026-12-10', 1),
+    (350.00, 'Water and electricity bill', 'expense', '2026-12-12', 3),
+    (25.00, 'Coffee with friends', 'expense', '2026-12-14', 6);
