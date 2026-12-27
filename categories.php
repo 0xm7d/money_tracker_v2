@@ -19,6 +19,12 @@ $categories = $stmt->fetchAll();
 <body>
     <main class="container">
         <h1>Categories</h1>
+        <?php if (isset($_SESSION['error'])): ?>
+        <p class="error">
+        <?= htmlspecialchars($_SESSION['error']) ?>
+        </p>
+        <?php unset($_SESSION['error']); ?>
+        <?php endif; ?>
         <a href="dashboard.php">Dashboard</a>
         <a href="category_form.php">+ Add Category</a>
         <?php if (empty($categories)): ?>
