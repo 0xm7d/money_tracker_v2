@@ -17,6 +17,30 @@ else{
     header('location: dashboard.php');
     exit;
 }
+$id = $_GET['id'] ?? null;
+
+if ($id !== null) {
+    if (filter_var($id, FILTER_VALIDATE_INT, [
+        'options' => ['min_range' => 1]
+    ]) === false) {
+        header('location: dashboard.php');
+        exit;
+    }
+
+    $stmt = $pdo->prepare('SELECT * FROM transactions WHERE id = ? AND user_id = ? AND type = ?');
+    $stmt->execute([$id, $user_id, $type]);
+    $transaction = $stmt->fetch();
+
+    if (!$transaction) {
+        header('location: dashboard.php');
+        exit;
+    } else {
+        $amount = $transaction['amount'];
+        $description = $transaction['description'];
+        $date = $transaction['transaction_date'];
+        $category_id = $transaction['category_id'];
+    }
+}
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     $amount = $_POST['amount'] ?? '';
     $description = $_POST['description'] ?? '';
@@ -42,8 +66,13 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         if(!$category)
             $error = 'Invalid Categorie';
         else{
-            $stmt = $pdo->prepare('INSERT INTO transactions(amount, description, type, transaction_date, category_id, user_id)VALUES(?,?,?,?,?,?)');
-            $stmt->execute([$amount,$description,$type,$date,$category_id,$user_id]);
+            if ($id !== null) {
+                $stmt = $pdo->prepare('UPDATE transactions SET amount = ?, description = ?, transaction_date = ?, category_id = ? WHERE id = ? AND user_id = ? AND type = ?');
+                $stmt->execute([$amount, $description, $date, $category_id, $id, $user_id, $type]);
+            } else {
+                $stmt = $pdo->prepare('INSERT INTO transactions(amount, description, type, transaction_date, category_id, user_id) VALUES (?, ?, ?, ?, ?, ?)');
+                $stmt->execute([$amount, $description, $type, $date, $category_id, $user_id]);
+            }
             if($type == 'income'){
                 header('location: incomes.php');
                 exit;
@@ -64,7 +93,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Transaction | Money Tracker</title>
+    <title><?= $id !== null ? 'Edit' : 'Add' ?> Transaction | Money Tracker</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100">
@@ -82,13 +111,15 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
     <main class="max-w-xl mx-auto px-6 py-12">
         <div class="mb-8">
             <p class="text-sm uppercase tracking-widest text-slate-500 mb-2">
-                Transactions / New
+                Transactions / <?= $id !== null ? 'Edit' : 'New' ?>
             </p>
             <h1 class="text-3xl font-bold">
-                Add <?= ucfirst($type) ?>
+                <?= $id !== null ? 'Edit' : 'Add' ?> <?= ucfirst($type) ?>
             </h1>
             <p class="text-slate-400 mt-2">
-                Record a new transaction in your personal account.
+                <?= $id !== null
+    ? 'Update your transaction details.'
+    : 'Record a new transaction in your personal account.' ?>
             </p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
@@ -98,7 +129,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 </div>
             <?php endif; ?>
             <form method="POST"
-                  action="transaction_form.php?type=<?= $type ?>"
+                  action="transaction_form.php?type=<?= $type ?><?= $id !== null ? '&amp;id=' . (int)$id : '' ?>"
                   class="space-y-6">
                 <div>
                     <label for="amount" class="block text-sm font-medium mb-2">
@@ -171,7 +202,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                             ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
                             : 'bg-rose-500 hover:bg-rose-400 text-white' ?>">
 
-                    Add <?= ucfirst($type) ?>
+                    <?= $id !== null ? 'Save Changes' : 'Add ' . ucfirst($type) ?>
                 </button>
                 <a href="<?= $type === 'income' ? 'incomes.php' : 'expenses.php' ?>"
                    class="block text-center text-sm text-slate-400 hover:text-white">
